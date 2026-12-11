@@ -416,5 +416,170 @@ Imagine an AI agent learning to play a game.
 -   **Policy Gradient Methods**: Directly learns the best action strategy. _Example: Training a drone to fly smoothly._
 -   **Actor-Critic Methods**: Uses two networks—one to act, one to evaluate. _Example: Autonomous driving decisions._
 -   **Proximal Policy Optimization (PPO)**: Stable policy optimization for complex environments. _Example: Training AI agents in video games like Dota 2._
--   **SARSA**: Similar to Q-learning but uses actual next action taken. _Example: Real-time traffic light control._
+-   **SARSA**: Similar to Q-learning but uses actual next action taken. _Example: Real-time traffic light control.
+
+
+--- 
+---
+
+
+# **Training vs Inference in AI**
+Training and inference are two fundamental stages of an Artificial Intelligence (AI) model's lifecycle.
+-   **Training:** The process of teaching an AI model to learn patterns from data.
+-   **Inference:** The process of using an already-trained AI model to make predictions or generate outputs from new input data.
+
+In simple terms:-
+
+**Training = Learning**
+
+**Inference = Applying what has been learned**
+
+## **1. Training in AI**
+
+Training is the process in which an AI model learns from a large dataset.
+
+During training, the model:
+1.  Receives training data.
+2.  Processes the input data.
+3.  Makes an initial prediction.
+4.  Compares its prediction with the expected answer.
+5.  Calculates the error (loss).
+6.  Adjusts its internal parameters (weights and biases).
+7.  Repeats the process until its performance improves.
+
+**Example: Email Spam Detection**
+Suppose we provide an AI model with 10,000 emails.
+-   5,000 emails are labeled Spam.
+-   5,000 emails are labeled Not Spam.
+
+The model analyzes patterns such as suspicious links, keywords, sender information, and email structure.
+Over multiple training iterations, it learns to distinguish spam emails from legitimate emails.
+
+### Diagram
+
+![](./images/AI_concepts/training_in_AI.png)
+
+Important terms:
+- Weights: Numerical values that determine the strength of connections in a neural network.
+- Biases: Additional numerical values that help the model adjust its predictions.
+- Loss: A measurement of how far the model's prediction is from the expected result.
+- Backpropagation: A method used to calculate how model parameters should change to reduce errors.
+- Epoch: One complete pass through the entire training dataset.
+
+
+
+## **2. Inference in AI**
+
+Inference happens after the model has been trained.
+During inference, the model receives new input data and generates an output using the patterns it learned during training.
+Unlike training, normal inference does not involve updating model weights.
+
+**Example: Email Spam Detection**
+
+Now suppose a new email arrives.
+
+The trained AI model:
+
+1.  Receives the new email.
+2.  Processes its content.
+3.  Analyzes learned patterns.
+4.  Predicts whether it is Spam or Not Spam.
+5.  Returns the result.
+
+### Diagram
+
+![](./images/AI_concepts/Inference_in_AI.png)
+
+![](./images/AI_concepts/training_vs_Inference.png)
+
+
+# **Deep Learning**
+Deep Learning is a specialized subset of Machine Learning inspired by the structure of the human brain. While traditional ML often requires humans to manually identify features (like "edges" or "shapes" in an image), Deep Learning uses multi-layered algorithms to automatically learn these features from raw data.
+
+Deep Learning (DL) is a subfield of Machine Learning (ML) that enables computers to learn complex patterns from large amounts of data using structures called Artificial Neural Networks (ANNs).
+
+These networks are inspired by the way biological neurons in the human brain communicate, although artificial neural networks are mathematical and computational systems, not actual brains.
+
+Deep Learning is widely used in:
+- ChatGPT and other AI chatbots.
+- Face recognition.
+- Self-driving cars.
+- Voice assistants.
+- Image and video generation.
+- Medical image analysis.
+- Language translation.
+
+
+## **What Is a Neural Network?**
+
+An Artificial Neural Network (ANN) is a computing model consisting of interconnected artificial neurons arranged in layers. Each neuron receives input, performs mathematical calculations, and passes its output to other neurons.
+
+![](./images/AI_concepts/artificial_neural_network.png)
+
+
+#### **How it Works (The Process):**
+
+1.  **Input Layer**: Receives raw data (e.g., pixels of an image).
+2.  **Hidden Layers**: The "brain" of the network. Each layer processes the information from the previous one:
+    -   **Weights**: Determine the importance of each input.
+    -   **Biases**: Adjust the output to fit the data better.
+    -   **Activation Functions**: Decide if a "neuron" should fire (pass information) or not.
+3.  **Output Layer**: Produces the final prediction (e.g., "This is a cat").
+
+#### **The Learning Process (Backpropagation):**
+
+-   The network makes a guess.
+-   It compares the guess to the actual answer (the label).
+-   It calculates the **error** (loss).
+-   It goes backward through the layers to adjust the **weights** and **biases** to reduce that error next time.
+
+
+### **Simple Analogy**
+
+Imagine you are teaching a child to recognize a dog:
+
+-   **Traditional ML**: You tell the child, "Look for pointy ears, a tail, and four legs." (Manual feature extraction).
+-   **Deep Learning (Neural Networks)**: You show the child 1,000 photos of dogs and 1,000 photos of cats. The child's brain (the neural network) eventually figures out on its own what makes a dog a dog, without you explicitly listing the rules.
+
+> **Example: Cat and Dog Classification**
+> - Traditional ML: Humans may need to identify features such as ears, eyes, and shapes and provide them to the algorithm.
+> - Deep Learning: A CNN can learn useful visual features directly from training images.
+
+
+## **Types of Deep Learning Neural Networks**
+
+**1. Artificial Neural Network (ANN / MLP)**
+A general-purpose network where neurons in one layer connect to neurons in the next layer.
+Example: House price prediction, customer classification.
+
+**2. Convolutional Neural Network (CNN)**
+Designed mainly for image and visual data. It learns features such as edges, shapes, textures, and objects.
+Example: Face recognition, medical image analysis.
+
+**3. Recurrent Neural Network (RNN)**
+Designed for sequential data. It maintains information from previous steps to help process the current input.
+Example: Time-series forecasting, speech processing.
+
+**4. Long Short-Term Memory (LSTM)**
+A special type of RNN designed to capture longer-term dependencies using memory cells and gates.
+Example: Language processing, time-series forecasting.
+
+**5. Transformers**
+Use an attention mechanism to identify relationships between different parts of input data. Transformers are the foundation of many modern Large Language Models (LLMs).
+Example: ChatGPT, Claude, Gemini, language translation.
+
+**6. Generative Adversarial Networks (GANs)**
+Use two competing neural networks: a Generator and a Discriminator that compete against each other.
+Example: Synthetic image generation.
+
+**7. Autoencoders**
+Learn to compress data into a smaller representation and reconstruct the original data.
+Example: Noise removal, anomaly detection, data compression.
+
+**8. Graph Neural Networks (GNNs)**
+Designed to learn from graph-structured data consisting of nodes and connections (edges).
+Example: Fraud detection networks, social networks, drug discovery.
+
+![](./images/AI_concepts/Deep_Learning%20Concept_Map.png)
+
 
