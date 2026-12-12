@@ -2,6 +2,10 @@
 1. [AI Concepts](#ai-concepts)
 2. [How AI Works](#how-artificial-intelligence-ai-works)
 3. [Types of AI Learning](#types-of-ai-learning)
+4. [Deep Learning](#deep-learning)
+5. [NLP](#natural-language-processing-nlp)
+6. [LLM](#large-language-model-llm)
+7. [Complete Diagram](#the-complete-relationship-diagram)
 
 # AI Concepts
 In 1950, the computer is about full of room with vacuum tubes and these tubes can only perform +, - and *. 
@@ -582,4 +586,200 @@ Example: Fraud detection networks, social networks, drug discovery.
 
 ![](./images/AI_concepts/Deep_Learning%20Concept_Map.png)
 
+---
+---
+
+# Natural Language Processing (NLP)
+It is a field of AI that enables computers to understand, interpret, process, and generate human language.
+
+Examples:
+- ChatGPT understanding your questions.
+- Google Translate translating languages.
+- Email spam detection.
+- Voice assistants understanding commands.
+- Sentiment analysis of customer reviews.
+- Text summarization.
+
+
+## **How Is Deep Learning Used in NLP?**
+
+Earlier NLP systems commonly used manually designed rules and traditional ML algorithms.
+
+Modern NLP uses Deep Learning architectures, particularly Transformers.
+
+Example: When you ask ChatGPT:
+
+"What is a database?"
+
+The system performs several operations:
+1.  Tokenization – Breaks text into tokens.
+2.  Embedding – Converts tokens into numerical representations.
+3.  Transformer processing – Uses attention to understand relationships between tokens.
+4.  Prediction – Predicts the next token.
+5.  Generation – Produces a complete response.
+
+---
+---
+# **Large Language Model (LLM)**
+
+
+**NLP is the technology that helps computers work with human language, while an LLM is a powerful type of AI model that can understand and generate human-like text.**
+
+LLMs have made NLP significantly more powerful. They are behind many modern AI applications, including ChatGPT, Gemini, Claude, and coding assistants.
+
+An LLM is an AI model trained on enormous amounts of text and other language data to learn patterns, relationships, context, and structures in human language.
+An LLM is a large-scale Deep Learning model, generally based on Transformer architecture, trained on massive datasets to understand and generate human language.
+
+### **1. Why Is It Called a Large Language Model?**
+
+**Large** : Uses a large number of model parameters and substantial training data and computational resources.
+**Language** : Primarily works with human language, such as English, Hindi, French, etc.
+**Model** : A mathematical system trained to learn patterns from data.
+
+### **2. What are parameters?**
+
+Parameters are numerical values (weights and biases) that a model learns during training.
+They help determine how the model processes input and generates output.
+
+For example:
+
+-   A smaller model might have 1 billion parameters.  
+-   A larger model might have 70 billion parameters.
+-   Some models have hundreds of billions of parameters.
+    
+More parameters do not automatically mean a better model. Training data quality, architecture, training methods, and inference capabilities also matter.
+
+### **3. How Much Data Is Used to Train an LLM?**
+
+Modern LLMs can be trained on enormous datasets containing billions or trillions of tokens.
+
+But first, understand the difference between data and tokens.
+**What is a token?**
+A token is a small unit of text processed by a language model. It can be:
+-   A complete word.
+-   Part of a word.
+-   A punctuation mark.
+-   A number or other text symbol.
+
+For example:
+**Input sentence:**
+
+"Artificial Intelligence is changing the world."
+
+**Illustrative token breakdown:**
+
+`Artificial`  `Intelligence` `is` `changing` `the` `world`
+
+Actual tokenization depends on the model's tokenizer. A word may be split into multiple tokens.`
+
+### **4. What does one trillion tokens mean?**
+It represents an enormous amount of text data, potentially collected from many different sources.
+
+LLM training datasets may contain information from sources such as:
+-   Books.
+-   Websites.
+-   Research papers.
+-   Technical documentation.
+-   Public code repositories.
+-   Educational material.
+-   Other licensed or specially curated datasets.
+
+> **Important distinction:** One trillion tokens does not mean one trillion words, documents, or files. Tokens are smaller units of text, and the dataset may contain repeated, filtered, or processed material.
+
+**Complete LLM training work Flow :-**
+> Massive training dataset --> Data cleaning & processing --> Tokenization --> Pretraining --> Base LLM --> Fine-Tuning --> Instruction Tuning & Alignment --> Final Assistant Model --> Inference --> User Response.
+
+### **5. How Does an LLM Actually Generate an Answer?**
+Let's say you ask an LLM:
+
+"What is a database?"
+
+The process looks like this:
+![](./images/AI_concepts/How_Does%20_LLM_%20Generate_Answer.png)
+
+
+### **6. Trillion Tokens vs Billion Parameters**
+
+1. **Tokens** : Amount of text processed during training  : 1 trillion tokens
+
+2. **Parameters** : Numbers learned by the model during training : 70 billion parameters
+Think of it this way:
+
+-   Tokens = Learning material.
+    
+-   Parameters = What the model learns internally.
+
+
+### 7. **How Do Large Language Models Work?**
+**Step 1: Tokenization**  
+The LLM breaks down text into manageable units called tokens. It handles words, subwords, or characters using techniques like BPE, WordPiece, or SentencePiece. This process transforms natural language into token IDs that the model can process, with special tokens marking the beginning, end, or special functions within the text. Vocabulary size and token compression techniques are crucial for efficient processing.  
+  
+**Step 2: Embedding**  
+This layer transforms discrete token IDs into rich vector representations in a high-dimensional semantic space. It combines word vectors with positional encoding to preserve sequence information. The embedding matrix captures semantic relationships between words, allowing similar concepts to exist near each other in the vector space.  
+  
+**Step 3: Attention**  
+The heart of modern LLMs, attention determines which parts of the input to focus on when generating each output token. Using query, key, and value vectors, it computes relevance scores between all tokens in the sequence. Multi-head attention processes information in parallel across different representation subspaces, capturing various relationships simultaneously. Self-attention allows the model to consider the entire context when processing each token.  
+  
+**Step 4: Feed-Forward**  
+This component transforms each token's representation independently through a multi-layer perceptron (MLP). It applies non-linear activation functions like GELU or ReLU to introduce complexity that captures subtle patterns in the data. The feed-forward network increases the model's capacity to represent complex functions and relationships. It processes token representations individually, complementing the contextual processing of the attention mechanism.  
+  
+**Step 5: Normalisation**  
+Layer normalisation standardises inputs across features, while residual connections allow information to flow directly through the network. Pre-norm and post-norm architectures offer different stability-performance tradeoffs. Dropout prevents overfitting by randomly deactivating neurons during training, forcing the model to develop redundant representations.  
+  
+**Step 6: Prediction**  
+The final step transforms the processed representations into probabilities over the vocabulary. It generates logits (raw scores) for each possible next token, which are converted to probabilities using the softmax function. Temperature sampling controls randomness in generation, with lower temperatures producing more deterministic outputs. Decoding strategies like greedy, beam search, or nucleus sampling determine how the model selects tokens during generation.  
+  
+What makes LLMs different from traditional language processing systems is their autoregressive nature. This creates a step-by-step generation process rather than producing entire responses at once.
+
+![](./images/AI_concepts/how_LLM_works.gif)
+
+
+### **8. Types of LLMs**
+
+**1. Proprietary / Closed-weight LLMs**
+
+These are models whose underlying weights are not publicly available for unrestricted download.
+
+Examples:
+
+-   GPT models – OpenAI.
+-   Claude models – Anthropic.
+-   Gemini models – Google.
+-   Grok models – xAI.
+    
+You generally access them through websites, applications, or APIs.
+
+**2. Open-weight LLMs**
+
+These models make their trained weights available for download under specified licenses.
+
+Developers can potentially:
+
+-   Download the model.
+-   Run it on their own infrastructure.
+-   Fine-tune it.
+-   Build custom AI applications.
+-   Integrate it into their software.
+    
+
+Examples:
+
+-   Llama – Meta.
+-   Qwen – Alibaba.
+-   DeepSeek – DeepSeek.
+-   Gemma – Google.
+-   Mistral – Mistral AI.
+-   GPT-OSS – OpenAI.
+
+### **9.Complete LLM Concept Diagram**
+
+![](./images/AI_concepts/Complete_LLM_Concept_Diagram.png)
+
+
+
+---
+---
+## The complete relationship diagram
+
+![](./images/AI_concepts/complete_relationship_diagram.png)
 
